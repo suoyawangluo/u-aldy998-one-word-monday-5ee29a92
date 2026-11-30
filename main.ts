@@ -25,4 +25,9 @@ const written = readFileSync(outFile, "utf8");
 if (written !== ENTRY || written.length !== 6 || Buffer.byteLength(written, "utf8") !== 6) {
   throw new Error(`entry.txt verification failed: ${JSON.stringify(written)}`);
 }
+// Single-word gate: the entry must be exactly one word — no spaces,
+// no punctuation around it, nothing else on the line.
+if (!/^\S+$/.test(written) || written.trim().split(/\s+/).length !== 1) {
+  throw new Error(`entry.txt is not a single word: ${JSON.stringify(written)}`);
+}
 // Verification: the program is deterministic — the same single word on every run.
